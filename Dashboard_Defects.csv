@@ -1,0 +1,6 @@
+Project,Severity,Issue,Status,Evidence or remaining test
+Inventory,Medium,Year comparison missing from management view,FIXED AND VERIFIED,Executive.xlsx and Reconciled.csv
+Inventory,Medium,Repeated trend on operating report pages,FIXED BUT NOT INDEPENDENTLY VERIFIED,Received vs Shipped source change
+Inventory,Medium,Native Excel and M refresh,BLOCKED BY ENVIRONMENT,Excel desktop required
+Inventory,High,DAX and visual interaction checks,BLOCKED BY ENVIRONMENT,Power BI Desktop required
+Inventory,High,PBIX and native report screenshots,STILL OPEN,Export only after validation
