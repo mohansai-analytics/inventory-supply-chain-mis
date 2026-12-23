@@ -1,0 +1,4 @@
+CREATE TABLE operating_events ("month" text NOT NULL, "warehouse" text NOT NULL, "sku" integer NOT NULL, "supplier" integer NOT NULL, "opening" integer NOT NULL, "received" integer NOT NULL, "demand" integer NOT NULL, "shipped" integer NOT NULL, "closing" integer NOT NULL, "ordered" integer NOT NULL, "lead_days" integer NOT NULL, "shortage" integer NOT NULL, PRIMARY KEY(month,warehouse,sku), CHECK(opening+received=closing+shipped AND demand=shortage+shipped AND closing>=0));
+\copy operating_events FROM 'Synthetic/Events.csv' WITH (FORMAT CSV, HEADER true)
+CREATE VIEW case_results AS SELECT month,warehouse,sum(opening) AS amount0,sum(received) AS amount1,sum(shipped) AS amount2,sum(closing) AS amount3,sum(shortage) AS amount4 FROM operating_events GROUP BY 1,2;
+SELECT supplier,avg(nullif(lead_days,0)) AS mean_lead_days,sum(shortage) AS unmet FROM operating_events GROUP BY supplier;
